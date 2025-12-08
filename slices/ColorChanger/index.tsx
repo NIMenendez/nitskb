@@ -62,6 +62,7 @@ const ColorChanger: FC<ColorChangerProps> = ({ slice }) => {
   function handleTextureSelect(texture: KeycapTexture) {
     if (texture.id === selectedTextureId || isAnimating) return;
 
+    setIsAnimating(true);
     setSelectedTextureId(texture.id);
     setBackgroundText(KEYCAP_TEXTURES.find((t) => t.id === texture.id)?.name || '');
   }
@@ -121,6 +122,7 @@ const ColorChanger: FC<ColorChangerProps> = ({ slice }) => {
             <li key={texture.id}>
               <button
                 onClick={() => handleTextureSelect(texture)}
+                disabled={isAnimating}
                 type="button"
                 className={clsx(
                   'motion-safe flex aspect-square flex-col items-center justify-center rounded-lg border-2 p-4 transition-all hover:scale-105 motion-safe:duration-300',
