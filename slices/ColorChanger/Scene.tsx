@@ -5,8 +5,11 @@ import { Stage, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(useGSAP);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
+}
 
 type SceneProps = {
   selectedTextureId: string;
@@ -28,41 +31,41 @@ export function Scene({ selectedTextureId, onAnimationComplete }: SceneProps) {
     if (!keyboardRef.current || currentTextureId === selectedTextureId) return;
 
     const mm = gsap.matchMedia();
-    mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const keyboard = keyboardRef.current;
-        if (!keyboard) return;
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const keyboard = keyboardRef.current;
+      if (!keyboard) return;
 
-        const tl = gsap.timeline({
-          onComplete: () => {
-            onAnimationComplete();
-          },
-        });
-        tl.to(keyboard.position, {
-          y: 0.3,
-          duration: 0.4,
-          ease: 'power2.out',
-          onComplete: () => {
-            setCurrentTextureId(selectedTextureId);
-            setCurrentKnob(KEYCAP_TEXTURES.find((tex) => tex.id === selectedTextureId)?.knobColor);
-          },
-        });
-        tl.to(keyboard.position, {
-          y: 0,
-          duration: 0.6,
-          ease: 'elastic.out(1, 0.4)',
-        });
-      },
-      [selectedTextureId],
-    );
+      const tl = gsap.timeline({
+        onComplete: () => {
+          onAnimationComplete();
+        },
+      });
+      tl.to(keyboard.position, {
+        y: 0.3,
+        duration: 0.4,
+        ease: 'power2.out',
+        onComplete: () => {
+          setCurrentTextureId(selectedTextureId);
+          setCurrentKnob(KEYCAP_TEXTURES.find((tex) => tex.id === selectedTextureId)?.knobColor);
+        },
+      });
+      tl.to(keyboard.position, {
+        y: 0,
+        duration: 0.6,
+        ease: 'elastic.out(1, 0.4)',
+      });
+    });
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
       setCurrentTextureId(selectedTextureId);
       setCurrentKnob(KEYCAP_TEXTURES.find((tex) => tex.id === selectedTextureId)?.knobColor);
       onAnimationComplete();
     });
-  });
+
+    return () => {
+      mm.revert();
+    };
+  }, [selectedTextureId, onAnimationComplete]);
 
   const materials = useMemo(() => {
     const materialMap: { [key: string]: THREE.MeshStandardMaterial } = {};

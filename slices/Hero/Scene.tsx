@@ -72,7 +72,7 @@ export function Scene() {
         </group>
       </group>
 
-      <Environment files={['/hdr/blue-studio.hdr']} environmentIntensity={0.05} />
+      <Environment files={['/hdr/blue-studio.hdr']} environmentIntensity={0.2} />
 
       <spotLight
         position={[-2, 1.5, 3]}
