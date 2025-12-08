@@ -12,7 +12,11 @@
   --font-bold-slanted--font-variation-settings:
     "wdth" var(--wdth, 74), "slnt" var(--slnt, -10), "opsz" var(--opsz, 100),
     "wght" var(--wght, 600);
+    
+  --light-blue-brand: rgb(14, 165, 233);
 }
+
+
 
 @keyframes marquee {
   0% {
