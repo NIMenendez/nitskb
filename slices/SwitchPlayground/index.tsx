@@ -35,7 +35,10 @@ const SwitchPlayground: FC<SwitchPlaygroundProps> = ({ slice }) => {
           components={{
             heading2: ({ children }) => {
               return (
-                <h2 className="font-bold-slanted md:text-8-xl scroll-pt-6 text-6xl uppercase">
+                <h2
+                  id="switch-playground"
+                  className="font-bold-slanted md:text-8-xl scroll-pt-6 text-6xl uppercase"
+                >
                   {children}
                 </h2>
               );

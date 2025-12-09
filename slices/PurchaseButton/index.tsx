@@ -101,7 +101,10 @@ const PurchaseButton: FC<PurchaseButtonProps> = ({ slice }) => {
           components={{
             heading2: ({ children }) => {
               return (
-                <h2 className="font-bold-slanted mb-8 scroll-pt-6 text-5xl text-gray-900 uppercase md:text-7xl lg:text-8xl">
+                <h2
+                  id="buy-button"
+                  className="font-bold-slanted mb-8 scroll-pt-6 text-5xl text-gray-900 uppercase md:text-7xl lg:text-8xl"
+                >
                   {children}
                 </h2>
               );

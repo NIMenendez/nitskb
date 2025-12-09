@@ -22,7 +22,10 @@ const BentoBox: FC<BentoBoxProps> = ({ slice }) => {
           field={slice.primary.heading}
           components={{
             heading2: ({ children }) => (
-              <h2 className="font-bold-slanted mb-8 scroll-pt-6 text-6xl uppercase md:text-8xl">
+              <h2
+                id="features"
+                className="font-bold-slanted mb-8 scroll-pt-6 text-6xl uppercase md:text-8xl"
+              >
                 {children}
               </h2>
             ),
