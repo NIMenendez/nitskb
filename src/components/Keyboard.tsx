@@ -363,8 +363,10 @@ export const Keyboard = forwardRef<KeyboardRefs, KeyboardProps>(
     });
 
     const switchMat = new THREE.MeshStandardMaterial({
-      color: '#915956',
-      roughness: 0.4,
+      transparent: true,
+      opacity: 0.75,
+      color: 'gray',
+      roughness: 0.1,
     });
 
     const switchStemMat = new THREE.MeshStandardMaterial({
