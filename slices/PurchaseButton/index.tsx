@@ -35,7 +35,7 @@ const PurchaseButton: FC<PurchaseButtonProps> = ({ slice }) => {
 
     // redirect to this link
     window.location.href =
-      'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=3052677706-f599aacc-b926-47cf-9299-022229f1bc92';
+      'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=3052677706-3bd894fc-451c-4549-8755-45b2a9e98b14';
 
     // Simulate a purchase process with a timeout
     await new Promise((resolve) => setTimeout(resolve, 2000));

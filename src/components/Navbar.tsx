@@ -30,7 +30,7 @@ export function Navbar() {
   async function handleCheckout() {
     if (button.current) button.current.disabled = true;
     await (window.location.href =
-      'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=3052677706-f599aacc-b926-47cf-9299-022229f1bc92');
+      'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=3052677706-3bd894fc-451c-4549-8755-45b2a9e98b14');
     if (button.current) button.current.disabled = false;
   }
 
