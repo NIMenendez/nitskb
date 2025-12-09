@@ -363,7 +363,7 @@ export const Keyboard = forwardRef<KeyboardRefs, KeyboardProps>(
     });
 
     const switchMat = new THREE.MeshStandardMaterial({
-      color: '#cccccc',
+      color: '#915956',
       roughness: 0.4,
     });
 
@@ -401,7 +401,7 @@ export const Keyboard = forwardRef<KeyboardRefs, KeyboardProps>(
             castShadow
             receiveShadow
             geometry={nodes.PCB.geometry}
-            material={plateMat}
+            material={new THREE.MeshStandardMaterial({ color: '#04230D', roughness: 0.3 })}
             position={[-0.022, -0.009, -0.057]}
           />
 
