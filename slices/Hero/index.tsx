@@ -1,11 +1,16 @@
 'use client';
 
-import { FC } from 'react';
+import { FC, useRef } from 'react';
 import { Content } from '@prismicio/client';
 import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
 import { Bounded } from '@/src/components/Bounded';
 import { Canvas } from '@react-three/fiber';
 import { Scene } from './Scene';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
  * Props for `Hero`.
@@ -16,11 +21,47 @@ export type HeroProps = SliceComponentProps<Content.HeroSlice>;
  * Component for "Hero" Slices.
  */
 const Hero: FC<HeroProps> = ({ slice }) => {
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const tl = gsap.timeline({ delay: 3.8 });
+
+      tl.from('.hero-heading', {
+        opacity: 0,
+        y: -120,
+        ease: 'back',
+        duration: 0.4,
+        stagger: 0.07,
+      }).to('.hero-body', { opacity: 1, duration: 0.6, ease: 'power2.out' });
+
+      gsap.fromTo(
+        '.hero-scene',
+        {
+          background: 'linear-gradient(to bottom, #000000, #0f172a, #062f4a, #7fa0b9)',
+        },
+        {
+          background: 'linear-gradient(to bottom, #ffffff, #ffffff, #ffffff, #ffffff)',
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: '50% bottom',
+            scrub: 1,
+          },
+        },
+      );
+    });
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set('.hero-heading, .hero-body', { opacity: 1 });
+    });
+  });
+
   return (
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="blue-gradient-bg relative h-dvh text-white text-shadow-black/30 text-shadow-lg"
+      className="hero relative h-dvh text-white text-shadow-black/30 text-shadow-lg motion-safe:h-[300vh]"
     >
       <div className="hero-scene pointer-events-none sticky top-0 h-dvh w-full">
         <Canvas shadows="soft">
@@ -40,12 +81,13 @@ const Hero: FC<HeroProps> = ({ slice }) => {
             }}
           />
         </Bounded>
+
         <Bounded
           fullWidth
-          className="hero-body absolute inset-x-0 bottom-0 md:right-[8vw] md:left-auto"
+          className="hero-body absolute inset-x-0 bottom-0 opacity-0 md:right-[8vw] md:left-auto"
           innerClassName="flex flex-col gap-3"
         >
-          <div className="max-w-xl">
+          <div className="max-w-md">
             <PrismicRichText
               field={slice.primary.body}
               components={{
@@ -57,7 +99,7 @@ const Hero: FC<HeroProps> = ({ slice }) => {
               }}
             />
           </div>
-          <button className="font-bold-slanted group flex w-fit cursor-pointer items-center gap-1 rounded bg-(--light-blue-brand) px-3 py-0 text-2xl uppercase transition disabled:grayscale">
+          <button className="font-bold-slanted group flex w-fit cursor-pointer items-center gap-1 rounded bg-[#01A7E1] px-3 py-1 text-2xl uppercase transition disabled:grayscale">
             {slice.primary.buy_button_text}
             <span className="transition group-hover:translate-x-1">{'>'}</span>
           </button>
