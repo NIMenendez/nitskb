@@ -317,7 +317,7 @@ export const Keyboard = forwardRef<KeyboardRefs, KeyboardProps>(
 
     const keycapMat = keycapMaterial || defaultKeycapMat;
 
-    const knurlTexture = useTexture('/knurl.jpg');
+    const knurlTexture = useTexture('/Knurl.jpg');
     knurlTexture.flipY = false;
     knurlTexture.repeat.set(6, 6);
     knurlTexture.wrapS = THREE.RepeatWrapping;
