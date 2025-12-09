@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, useRef } from 'react';
+import { FC, Suspense } from 'react';
 import { Content } from '@prismicio/client';
 import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
 import { Bounded } from '@/src/components/Bounded';
@@ -9,8 +9,16 @@ import { Scene } from './Scene';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Loader } from '@/src/components/Loader';
+import { useProgress } from '@react-three/drei';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+function LoaderWrapper() {
+  const { active } = useProgress();
+
+  return active ? <Loader /> : null;
+}
 
 /**
  * Props for `Hero`.
@@ -68,6 +76,7 @@ const Hero: FC<HeroProps> = ({ slice }) => {
           <Scene />
         </Canvas>
       </div>
+      <LoaderWrapper />
       <div className="hero-content absolute inset-x-0 top-0 h-dvh">
         <Bounded fullWidth className="absolute inset-x-0 top-18 md:top-24 md:left-[8vw]">
           <PrismicRichText
