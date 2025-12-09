@@ -18,10 +18,10 @@ export function Footer() {
           </p>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-end">
-          <FooterLink href="#">Products</FooterLink>
-          <FooterLink href="#">About</FooterLink>
-          <FooterLink href="#">Support</FooterLink>
-          <FooterLink href="#">Contact</FooterLink>
+          <FooterLink href="#">Productos</FooterLink>
+          <FooterLink href="#">Acerca de</FooterLink>
+          <FooterLink href="#">Soporte</FooterLink>
+          <FooterLink href="#">Contacto</FooterLink>
         </nav>
       </div>
     </Bounded>
